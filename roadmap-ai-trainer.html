@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap AI Trainer — 18 Bulan</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #13131a;
+  --surface2: #1c1c26;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #f0f0f5;
+  --muted: #7a7a90;
+  --hint: #44445a;
+  --purple: #8b7cf8;
+  --purple-soft: rgba(139,124,248,0.12);
+  --teal: #34d9a0;
+  --teal-soft: rgba(52,217,160,0.1);
+  --amber: #f5a623;
+  --amber-soft: rgba(245,166,35,0.1);
+  --coral: #ff6b6b;
+  --coral-soft: rgba(255,107,107,0.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;min-height:100vh}
+
+/* noise overlay */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4}
+
+/* HEADER */
+.header{padding:2.5rem 2rem 2rem;border-bottom:1px solid var(--border);position:relative}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.logo{font-family:'Syne',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.18em;color:var(--muted);text-transform:uppercase;margin-bottom:0.75rem}
+.header h1{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;line-height:1.15;color:var(--text)}
+.header h1 span{color:var(--purple)}
+.header-stats{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.25rem}
+.stat{text-align:center}
+.stat-n{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;color:var(--purple)}
+.stat-l{font-size:11px;color:var(--muted);letter-spacing:0.04em;margin-top:2px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:1rem 2rem;max-width:1100px;margin:0 auto}
+.leg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.leg-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+
+/* PHASE NAV */
+.phase-nav{padding:1.5rem 2rem 0;max-width:1100px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap}
+.ph-btn{font-family:'Syne',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:6px;border:1px solid var(--border2);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;letter-spacing:0.02em}
+.ph-btn:hover{border-color:var(--purple);color:var(--purple)}
+.ph-btn.active{background:var(--purple);border-color:var(--purple);color:#fff}
+
+/* PHASE INFO BAR */
+.phase-bar{max-width:1100px;margin:1rem 2rem 0;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.phase-bar-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text);flex:1;min-width:180px}
+.phase-bar-meta{font-size:12px;color:var(--muted)}
+.phase-bar-stat{display:flex;gap:1.5rem}
+.pbs{text-align:center}
+.pbs-n{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;color:var(--purple)}
+.pbs-l{font-size:10px;color:var(--hint);margin-top:1px}
+
+/* WEEK NAV */
+.week-nav{padding:1rem 2rem 0;max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.week-label{font-size:11px;color:var(--hint);letter-spacing:0.06em;text-transform:uppercase;margin-right:4px}
+.wk-btn{font-family:'DM Mono',monospace;font-size:11px;padding:4px 9px;border-radius:4px;border:1px solid var(--border);background:transparent;color:var(--hint);cursor:pointer;transition:all .15s;min-width:32px}
+.wk-btn:hover{border-color:var(--border2);color:var(--muted)}
+.wk-btn.active{background:var(--purple);border-color:var(--purple);color:#fff;font-weight:500}
+
+/* TIP */
+.tip-bar{max-width:1100px;margin:1rem 2rem 0;background:var(--purple-soft);border:1px solid rgba(139,124,248,0.2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--purple);display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.tip-bar::before{content:'💡';flex-shrink:0}
+
+/* DAY GRID */
+.grid-wrap{padding:1rem 2rem 3rem;max-width:1100px;margin:0 auto}
+.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day-col{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 9px;min-height:220px}
+.day-col.weekend{background:rgba(255,255,255,0.02);border-color:var(--border)}
+.day-name{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;color:var(--hint);text-transform:uppercase;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.day-col.today .day-name{color:var(--purple)}
+.task{border-radius:5px;padding:7px 8px;margin-bottom:6px;font-size:11px;line-height:1.5}
+.task-time{font-family:'DM Mono',monospace;font-size:9px;margin-bottom:3px;opacity:0.7}
+.task-text{}
+.t-ai{background:rgba(139,124,248,0.13);border-left:2px solid var(--purple);color:#c4befc}
+.t-en{background:rgba(52,217,160,0.1);border-left:2px solid var(--teal);color:#7ee8c4}
+.t-port{background:rgba(245,166,35,0.1);border-left:2px solid var(--amber);color:#f0c56a}
+.t-rest{background:rgba(255,255,255,0.04);border-left:2px solid var(--hint);color:var(--muted)}
+.t-final{background:rgba(139,124,248,0.08);border-left:2px solid var(--purple);color:var(--muted)}
+
+/* MILESTONE */
+.milestone{max-width:1100px;margin:0 2rem;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.milestone::before{content:'🏁';flex-shrink:0;font-size:14px}
+.milestone strong{color:var(--text);font-weight:500}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:100;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:1.5rem;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1}
+.modal-close:hover{color:var(--text)}
+.modal h3{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:12px;color:var(--text)}
+.modal-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;margin-bottom:10px;font-weight:500;letter-spacing:0.04em}
+.modal-time{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:10px}
+.modal-body{font-size:13px;color:var(--muted);line-height:1.7}
+.modal-res{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:12px}
+.modal-res-label{color:var(--hint);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px}
+.modal-res a{color:var(--purple);text-decoration:none}
+.modal-res a:hover{text-decoration:underline}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--hint);border-radius:99px}
+
+@media(max-width:700px){
+  .day-grid{grid-template-columns:repeat(4,1fr)}
+  .header-stats{gap:1rem}
+  .phase-bar{gap:1rem}
+  .phase-bar-stat{gap:1rem}
+}
+@media(max-width:480px){
+  .day-grid{grid-template-columns:repeat(2,1fr)}
+  .header{padding:1.5rem 1rem 1.25rem}
+  .phase-nav,.week-nav,.grid-wrap,.legend,.milestone,.tip-bar{padding-left:1rem;padding-right:1rem}
+  .phase-bar{margin-left:1rem;margin-right:1rem}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <div class="logo">Roadmap Personal</div>
+      <h1>AI Trainer dari <span>Nol</span><br>sampai Expert</h1>
+      <div class="header-stats">
+        <div class="stat"><div class="stat-n">18</div><div class="stat-l">bulan total</div></div>
+        <div class="stat"><div class="stat-n">$15–30</div><div class="stat-l">target/jam (USD)</div></div>
+        <div class="stat"><div class="stat-n">2</div><div class="stat-l">track paralel</div></div>
+        <div class="stat"><div class="stat-n">1–2 jam</div><div class="stat-l">per hari</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="leg"><div class="leg-dot" style="background:#8b7cf8"></div>AI Trainer</div>
+  <div class="leg"><div class="leg-dot" style="background:#34d9a0"></div>Bahasa Inggris</div>
+  <div class="leg"><div class="leg-dot" style="background:#f5a623"></div>Portfolio / Apply</div>
+  <div class="leg"><div class="leg-dot" style="background:#44445a"></div>Review / Istirahat</div>
+  <div class="leg" style="font-size:11px;color:#44445a;margin-left:4px">— klik task untuk detail</div>
+</div>
+
+<div class="phase-nav" id="phase-nav"></div>
+<div class="phase-bar" id="phase-bar"></div>
+<div class="tip-bar" id="tip-bar"></div>
+
+<div class="milestone" id="milestone"></div>
+
+<div class="week-nav" id="week-nav"></div>
+
+<div class="grid-wrap">
+  <div class="day-grid" id="day-grid"></div>
+</div>
+
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">×</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+const DAYS = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+
+const phases = [
+  {
+    id:0, label:'Fase 1', sublabel:'Bulan 1–3 · Fondasi',
+    info:'Bangun kebiasaan belajar, pahami dasar AI, dan daftar platform pertama.',
+    totals:[{n:'1–2 jam/hari',l:'waktu belajar'},{n:'Rp 0–2 jt',l:'estimasi/bulan'},{n:'B1',l:'target English'}],
+    weeks:12,
+    tips:[
+      'Bulan 1: Mulai dari hal terkecil. Duolingo + 1 artikel AI per hari sudah cukup.',
+      'Bulan 2: Daftar Outlier.ai sekarang, sambil nunggu approve terus belajar.',
+      'Bulan 3: Evaluasi konsistensi — habit lebih penting dari intensitas di fase ini.'
+    ],
+    milestones:'Dapat task pertama di platform · Bisa nulis email profesional dalam Inggris',
+    schedule:[
+      // Periode 1 (minggu 1-4)
+      {
+        period:[0,3],
+        days:[
+          [{type:'ai',time:'06.30–07.00',task:'Baca 1 artikel AI dalam bahasa Inggris',detail:'Mulai dari newsletter TLDR AI atau blog Anthropic. Cukup 1 artikel, fokus pahami isinya.',res:'TLDR AI Newsletter (gratis), blog.anthropic.com'},{type:'en',time:'07.00–07.30',task:'Duolingo 15 mnt + BBC Learning English',detail:'Install Duolingo, pilih English course. Lanjut tonton 1 video BBC Learning English di YouTube.',res:'Duolingo app, BBC Learning English YouTube'}],
+          [{type:'en',time:'06.30–07.00',task:'Grammar dasar: tenses & kalimat',detail:'Fokus: present, past, future tense. Buat catatan sendiri dengan contoh kalimat tentang AI.',res:'British Council LearnEnglish website (gratis)'},{type:'ai',time:'07.00–07.30',task:'Tonton video "AI for Everyone" Andrew Ng',detail:'Kursus gratis di Coursera. Tidak perlu selesaikan sehari — 1 video per sesi sudah cukup.',res:'Coursera: "AI for Everyone" by Andrew Ng (free audit)'}],
+          [{type:'ai',time:'06.30–07.00',task:'Baca: "What is RLHF?" — catat 5 poin',detail:'Cari di Google "What is RLHF AI explained". Baca 2-3 artikel, tulis 5 poin penting dalam bahasa Indonesia dulu, lalu coba terjemahkan ke Inggris.',res:'Google: "RLHF explained for beginners"'},{type:'en',time:'07.00–07.30',task:'Latihan nulis: rangkum artikel AI tadi',detail:'Tulis rangkuman 5 kalimat dalam bahasa Inggris tentang artikel yang lo baca. Tidak harus sempurna — yang penting mulai.',res:'Pakai Claude untuk koreksi tulisan lo'}],
+          [{type:'ai',time:'06.30–07.00',task:'Test AI: ajukan 10 pertanyaan ke ChatGPT & Claude',detail:'Tanya hal yang sama ke keduanya. Bandingkan: mana yang lebih akurat? Lebih jelas? Lebih jujur soal ketidaktahuannya? Ini latihan evaluasi pertama lo.',res:'chat.openai.com & claude.ai (keduanya ada versi gratis)'},{type:'en',time:'07.00–07.30',task:'Vocabulary: hafal 10 kata AI/tech',detail:'Buat flashcard di Anki app. Kata-kata seperti: "evaluate", "output", "bias", "prompt", "annotation", "accuracy", "model", "dataset", "inference", "alignment".',res:'Anki app (gratis)'}],
+          [{type:'ai',time:'06.30–07.15',task:'Pelajari cara daftar Outlier.ai',detail:'Buka outlier.ai → klik "Apply Now" → isi profil dengan jujur. Highlight background desain. Baca guidelines mereka secara detail setelah diterima.',res:'outlier.ai — klik Apply Now'},{type:'en',time:'07.15–07.45',task:'Nulis: pendapat soal AI dalam 1 paragraf Inggris',detail:'Tulis bebas, minimal 5 kalimat. Topik: "Menurut saya, AI paling berguna untuk..." Lalu paste ke Claude dan minta koreksi grammar.'}],
+          [{type:'port',time:'Pagi (fleksibel)',task:'Weekend: bikin "AI Evaluation Journal"',detail:'Buat dokumen di Notion atau Google Docs. Judul: "AI Evaluation Journal". Setiap minggu, log 3 hal: (1) output AI yang menarik yang lo temuin, (2) kenapa lo pikir itu bagus/buruk, (3) apa yang harusnya diperbaiki.',res:'notion.so (gratis) atau Google Docs'},{type:'en',time:'Siang (fleksibel)',task:'Tonton film/series dengan subtitle Inggris',detail:'Ini cara paling enak belajar. Setting subtitle ke bahasa Inggris, bukan Indonesia. Tidak harus semua nangkep — get used to the sound dan rhythm of English.'}],
+          [{type:'rest',time:'Bebas',task:'Review minggu ini — istirahat dari layar',detail:'Tanyain ke diri sendiri: Apa yang lo pelajari minggu ini? Mana yang paling susah? Apa yang mau lo improve minggu depan? Tidak perlu belajar hari ini.'}]
+        ]
+      },
+      // Periode 2 (minggu 5-8)
+      {
+        period:[4,7],
+        days:[
+          [{type:'ai',time:'06.30–07.00',task:'Mulai ngerjain task di platform (Outlier/DataAnnotation)',detail:'Kalau sudah diterima di Outlier, mulai ambil task yang paling sederhana dulu. Target: 3–5 task per hari. Kecepatan akan naik dengan sendirinya.',res:'outlier.ai atau DataAnnotation.tech'},{type:'en',time:'07.00–07.30',task:'Duolingo + baca 1 artikel Inggris',detail:'Lanjutkan habit harian. Di artikel, fokus pada kalimat yang lo tidak mengerti — coba tebak artinya dari konteks sebelum buka kamus.'}],
+          [{type:'en',time:'06.30–07.00',task:'Speaking: rekam diri ngomong 2 menit soal AI',detail:'Pakai voice memo di HP. Topik: "Hari ini saya belajar tentang..." Dengarkan lagi, catat 3 hal yang mau diperbaiki. Tidak perlu malu — ini untuk diri sendiri.',res:'Voice Memo app bawaan HP'},{type:'ai',time:'07.00–07.30',task:'Pelajari "annotation rubric" — cara skor output AI',detail:'Cari di Reddit r/AITrainer dan forum Outlier. Orang-orang share tips soal cara ngasih skor yang bagus. Screenshot tips yang berguna.',res:'reddit.com/r/AITrainer'}],
+          [{type:'ai',time:'06.30–07.15',task:'Ngerjain task platform — tingkatkan kecepatan & akurasi',detail:'Fokus ke akurasi dulu, kecepatan mengikuti. Target accuracy rate di atas 85%. Kalau ada feedback dari platform, baca dengan teliti.',res:''},{type:'en',time:'07.15–07.45',task:'Latihan nulis email profesional dalam Inggris',detail:'Skenario: lo mau nanya ke klien soal detail task. Tulis email, lalu minta Claude untuk koreksi dan kasih versi yang lebih profesional. Pelajari perbedaannya.'}],
+          [{type:'ai',time:'06.30–07.00',task:'Deep dive: evaluasi AI untuk creative content',detail:'Ini relevan banget sama background desain lo. Coba generate gambar atau konten kreatif pakai AI, lalu evaluasi: apakah hasilnya sesuai prompt? Apakah estetikanya bagus? Apakah ada artefak visual yang aneh?',res:'Midjourney, Adobe Firefly, DALL-E 3'},{type:'en',time:'07.00–07.30',task:'Grammar intermediate: conditionals & passive voice',detail:'"If I had studied earlier, I would have known this." — Latihan buat 10 kalimat dengan pola ini tentang topik AI.',res:'Cambridge "English Grammar in Use" — cari di PDF atau beli'}],
+          [{type:'ai',time:'06.30–07.15',task:'Ngerjain task — pilih task yang relate ke desain/visual',detail:'Kalau platform punya task evaluasi gambar AI atau visual content, prioritaskan itu. Background desain lo jadi keunggulan nyata di sini.',res:''},{type:'port',time:'07.15–07.45',task:'Dokumentasikan 1 insight dari task minggu ini',detail:'Di AI Evaluation Journal lo, tulis: "Minggu ini saya evaluasi X task dan menemukan bahwa AI sering gagal di Y karena Z." Ini akan jadi bahan case study nanti.'}],
+          [{type:'port',time:'Pagi',task:'Bikin LinkedIn profile dalam bahasa Inggris',detail:'Headline: "AI Content Evaluator | UI/UX Background | Open to Remote Opportunities". About section: jelaskan background desain lo dan mengapa lo tertarik ke AI evaluation. Minta Claude bantu nulis bio.',res:'linkedin.com → edit profile'},{type:'en',time:'Siang',task:'YouTube dalam Inggris tanpa subtitle',detail:'Tonton Ali Abdaal atau Thomas Frank soal produktivitas. Tidak harus nangkep semua. Tujuannya: get comfortable dengan natural English speech pace.'}],
+          [{type:'rest',time:'Bebas',task:'Review earnings & progress',detail:'Hitung: berapa yang lo hasilkan dari platform minggu ini? Berapa task yang dikerjain? Accuracy rate berapa? Progress Inggris gimana? Celebrate small wins!'}]
+        ]
+      },
+      // Periode 3 (minggu 9-12)
+      {
+        period:[8,11],
+        days:[
+          [{type:'ai',time:'06.30–07.00',task:'Ngerjain task — track waktu vs bayaran per task',detail:'Mulai data-driven: catat jenis task, waktu pengerjaan, dan bayarannya. Identifikasi mana yang paling efisien (bayaran tinggi, waktu singkat). Fokus ke sana.',res:''},{type:'en',time:'07.00–07.30',task:'Baca artikel panjang dalam Inggris tanpa kamus',detail:'Pilih artikel 500+ kata tentang AI. Baca sampai selesai tanpa buka Google Translate. Pahami dari konteks. Ini latihan untuk reading comprehension di level profesional.'}],
+          [{type:'en',time:'06.30–07.15',task:'Writing: tulis 1 post LinkedIn dalam Inggris',detail:'Topik: share 1 hal menarik yang lo pelajari tentang AI evaluation. Minimal 100 kata. Boleh simpan sebagai draft dulu, atau langsung posting. Gunakan hashtag: #AITraining #MachineLearning.',res:''},{type:'ai',time:'07.15–07.45',task:'Pelajari AI ethics & bias',detail:'Baca "Responsible Scaling Policy" Anthropic atau artikel soal AI bias. Ini sangat penting untuk jadi evaluator yang baik — lo perlu bisa detect ketika AI output menunjukkan bias.',res:'anthropic.com/news/core-views-on-ai-safety'}],
+          [{type:'ai',time:'06.30–07.15',task:'Coba platform lain: daftar Appen atau Remotasks',detail:'Diversifikasi sumber income. Appen lebih stabil (perusahaan besar), Remotasks lebih fleksibel. Bandingkan jenis task dan rate-nya dengan platform sebelumnya.',res:'appen.com & remotasks.com'},{type:'en',time:'07.15–07.45',task:'Speaking: cari language exchange partner',detail:'Daftar di Tandem app. Cari native English speaker yang mau belajar bahasa Indonesia (banyak yang mau!). Mulai dengan chat teks dulu, baru voice call.',res:'Tandem app (gratis)'}],
+          [{type:'ai',time:'06.30–07.00',task:'Spesialisasi: evaluasi AI image & visual generation',detail:'Ini sweet spot lo sebagai designer. Evaluasi output Midjourney, DALL-E, Firefly: apakah anatomy manusia benar? Apakah text dalam gambar terbaca? Apakah style konsisten? Apakah prompt terpenuhi?',res:'Midjourney, DALL-E 3, Adobe Firefly'},{type:'en',time:'07.00–07.30',task:'Vocabulary: kata untuk critique & evaluate',detail:'Hafal dan latih pakai kalimat: "inconsistent", "misleading", "contextually appropriate", "factually inaccurate", "logically sound", "well-structured", "ambiguous", "coherent".'}],
+          [{type:'ai',time:'06.30–07.15',task:'Ngerjain task — maximize earning akhir bulan',detail:'Target earning Rp 1–2 juta di bulan ketiga. Kalau belum, evaluasi: apakah lo sudah ambil cukup task? Apakah ada jenis task yang lebih menguntungkan yang belum lo coba?',res:''},{type:'port',time:'07.15–07.45',task:'Tulis "mini case study" pertama',detail:'Judul: "Bagaimana saya mengevaluasi output AI untuk creative content." Tulis dalam Inggris, 300-500 kata. Format: masalah → pendekatan → temuan → kesimpulan. Simpan di Notion.'}],
+          [{type:'port',time:'Pagi',task:'Review & rapikan catatan 3 bulan',detail:'Buka semua catatan lo. Buat 1 halaman "AI Evaluation Principles" — prinsip evaluasi yang lo pelajari selama 3 bulan ini. Ini akan jadi dasar portofolio lo.',res:''},{type:'en',time:'Siang',task:'Mock interview dalam Inggris dengan Claude',detail:'Ketik ke Claude: "Act as interviewer for AI Trainer position. Ask me 5 questions and evaluate my answers." Jawab dalam Inggris. Minta feedback atas jawaban lo.'}],
+          [{type:'rest',time:'Bebas',task:'Evaluasi besar akhir Fase 1',detail:'Checklist: (1) Sudah daftar minimal 1 platform? (2) Sudah earning meskipun kecil? (3) LinkedIn profile sudah jadi? (4) Bisa nulis email dalam Inggris? (5) Baca artikel Inggris sudah lebih mudah? Kalau 3+ jawab iya, lo siap masuk Fase 2.'}]
+        ]
+      }
+    ]
+  },
+  {
+    id:1, label:'Fase 2', sublabel:'Bulan 4–8 · Skill Building',
+    info:'Spesialisasi di niche tertentu, tingkatkan rate, mulai earning konsisten.',
+    totals:[{n:'1.5–2 jam/hari',l:'waktu belajar'},{n:'Rp 3–8 jt',l:'estimasi/bulan'},{n:'$5–10/hr',l:'target rate'}],
+    weeks:20,
+    tips:[
+      'Bulan 4–5: Pilih 1 spesialisasi — jangan lompat-lompat platform.',
+      'Bulan 6–7: Mulai pitch diri ke client langsung via Upwork dalam Inggris.',
+      'Bulan 8: Lo harusnya punya track record dan review pertama dari client.'
+    ],
+    milestones:'Earning $5–10/jam · Nyaman komunikasi tertulis dalam Inggris · Ada 2+ platform aktif',
+    schedule:[
+      {
+        period:[0,6],
+        days:[
+          [{type:'ai',time:'06.00–06.45',task:'Ngerjain task platform — prioritas bergaji tinggi',detail:'Sekarang lo sudah tau mana task yang paling efisien. Fokus ke sana. Khusus untuk visual/design evaluation — ini di mana background lo menguntungkan. Rate task ini biasanya 30-50% lebih tinggi.',res:''},{type:'en',time:'06.45–07.15',task:'Baca paper AI pendek dalam Inggris',detail:'Target: pahami 80% tanpa kamus. Mulai dari abstrak dan kesimpulan saja. Tidak perlu baca seluruh paper.',res:'arXiv.org — cari "AI evaluation" atau "LLM benchmark"'}],
+          [{type:'en',time:'06.00–06.30',task:'Speaking: italki atau Cambly 1x seminggu',detail:'Booking 30 menit dengan tutor. Topik yang harus lo latih: "Describe your work as an AI evaluator" dan "What makes a good AI output?" Latih sampai natural dan confident.',res:'italki.com (lebih murah) atau Cambly (lebih fleksibel)'},{type:'ai',time:'06.30–07.15',task:'Deep study: spesialisasi visual AI evaluation',detail:'Pelajari lebih dalam: apa yang dicari evaluator untuk image AI? Cari di forum Midjourney, Reddit r/StableDiffusion. Baca thread tentang "what makes AI image good/bad".',res:'reddit.com/r/midjourney, reddit.com/r/AITrainer'}],
+          [{type:'ai',time:'06.00–06.45',task:'Ngerjain task — track akurasi mingguan',detail:'Buat spreadsheet sederhana: tanggal, platform, jenis task, waktu, bayaran, feedback. Setelah 2 minggu, analisis: pola apa yang muncul?',res:'Google Sheets (gratis)'},{type:'en',time:'06.45–07.15',task:'Draft proposal Upwork pertama dalam Inggris',detail:'Buka Upwork, cari job "AI content evaluator" atau "AI trainer". Baca beberapa posting. Tulis draft proposal 200 kata yang highlight: (1) background desain, (2) pengalaman evaluasi AI, (3) mengapa lo unik.',res:'upwork.com'}],
+          [{type:'ai',time:'06.00–06.45',task:'Pelajari "edge cases" dalam AI evaluation',detail:'Edge cases adalah situasi di mana AI biasanya gagal: (1) pertanyaan ambigu, (2) topik sensitif, (3) konten yang membutuhkan konteks budaya, (4) tugas yang membutuhkan reasoning kompleks. Belajar detect ini = lo lebih valuable.',res:'Baca: "Evaluating LLMs is a minefield" di berbagai AI blog'},{type:'en',time:'06.45–07.15',task:'Grammar: academic & professional writing',detail:'Pelajari cara nulis argumen yang struktur: claim → evidence → reasoning → conclusion. Latih dengan topik AI. Ini struktur yang akan lo pakai di semua komunikasi profesional.'}],
+          [{type:'ai',time:'06.00–06.30',task:'Test & evaluasi AI image generation tools',detail:'Spending 30 menit serius evaluate: Midjourney vs DALL-E 3 vs Adobe Firefly. Buat rubrik evaluasi lo sendiri: accuracy, consistency, artifact, prompt adherence, aesthetic quality. Ini akan jadi bagian dari portofolio.',res:'Midjourney, DALL-E 3, Adobe Firefly'},{type:'port',time:'06.30–07.15',task:'Tulis case study: "Evaluating AI-generated visual content"',detail:'Format: (1) Kenapa visual AI evaluation itu penting, (2) Metodologi lo, (3) Temuan spesifik dari pengujian, (4) Rekomendasi. 400-600 kata dalam Inggris. Ini bahan portofolio yang kuat.',res:''}],
+          [{type:'port',time:'Pagi',task:'Setup Upwork profile lengkap',detail:'Sections yang harus diisi: (1) Professional title: "AI Output Evaluator | Visual AI Specialist", (2) Overview: cerita background desain + transisi ke AI evaluation, (3) Portfolio: upload case study lo, (4) Rate: mulai $8/jam, naikkan setelah ada review pertama.',res:'upwork.com → create profile'},{type:'en',time:'Siang',task:'Immersion: podcast AI dalam Inggris',detail:'Tonton atau dengar 1 episode podcast. Rekomendasi: "Lex Fridman" (panjang tapi mendalam), "Practical AI" (lebih singkat, applied), "The TWIML AI Podcast".',res:'Spotify atau YouTube'}],
+          [{type:'rest',time:'Bebas',task:'Hitung progress 2 minggu pertama Fase 2',detail:'Checklist: (1) Sudah spesialisasi di visual AI? (2) Upwork profile sudah jalan? (3) Rate sudah di $8+/jam? (4) Speaking sudah mulai dengan tutor? Milestone apa yang paling dekat bisa dicapai minggu depan?'}]
+        ]
+      },
+      {
+        period:[7,13],
+        days:[
+          [{type:'ai',time:'06.00–06.45',task:'Ngerjain task Upwork + platform',detail:'Mulai balance dua sumber. Upwork lebih menguntungkan jangka panjang (bisa negotiate rate, build relationship). Platform lebih stabil tapi rate lebih tetap. Alokasikan 60% waktu ke yang lebih profitable.',res:''},{type:'en',time:'06.45–07.15',task:'Client communication practice',detail:'Simulasi: client kirim pesan soal task. Tulis balasan profesional dalam Inggris. Elemen wajib: acknowledge, clarify jika perlu, commit ke deadline, professional closing.',res:'Pakai Claude untuk review dan improve'}],
+          [{type:'en',time:'06.00–06.30',task:'Speaking session — jelaskan metodologi evaluasi lo',detail:'"Walk me through your evaluation process for AI-generated images." Latih jawaban ini sampai lo bisa deliver dengan confident dan clear dalam 2 menit. Record, dengarkan, perbaiki.',res:''},{type:'ai',time:'06.30–07.15',task:'Belajar bikin "annotation guideline"',detail:'Annotation guideline adalah dokumen yang menjelaskan bagaimana cara evaluate secara konsisten. Ini skill yang dibutuhkan untuk role senior. Cari contoh di internet, lalu coba buat versi lo sendiri untuk visual AI evaluation.',res:'Cari: "annotation guidelines template AI" di Google'}],
+          [{type:'ai',time:'06.00–06.45',task:'Ngerjain task — target naik ke $10/jam di Upwork',detail:'Setelah dapat 2-3 review positif, raise rate lo ke $10/jam. Kalau belum ada review, fokus dapat klien pertama dengan rate awal, deliver dengan sangat baik, minta review.',res:''},{type:'en',time:'06.45–07.15',task:'Reading: artikel Harvard Business Review tentang AI',detail:'HBR punya konten AI yang ditulis untuk business audience — bukan terlalu teknis, tapi sophisticated. Ini level tulisan yang harus lo bisa baca dan tulis.',res:'hbr.org — search "artificial intelligence"'}],
+          [{type:'ai',time:'06.00–06.45',task:'Pelajari AI safety basics secara serius',detail:'Ini yang membedakan AI Trainer biasa dari yang premium. Topik: (1) Alignment problem, (2) RLHF dan limitasinya, (3) Constitutional AI, (4) Red teaming. Pengetahuan ini = bisa apply ke perusahaan AI tier 1.',res:'anthropic.com/research — baca yang accessible'},{type:'en',time:'06.45–07.15',task:'Latihan presentasi 2 menit dalam Inggris',detail:'"I can help your company improve AI output quality through specialized evaluation, particularly for visual and creative AI content, leveraging my design background." Latih ini sampai sangat natural.',res:''}],
+          [{type:'port',time:'06.00–07.00',task:'Bikin portofolio website sederhana',detail:'Gunakan Notion atau Carrd (paling mudah). Halaman yang harus ada: (1) Who I am, (2) Services: AI output evaluation, (3) Case studies: 2 yang sudah lo tulis, (4) Contact. Link dari LinkedIn profile.',res:'carrd.co (gratis) atau notion.site'},{type:'en',time:'07.00–07.30',task:'Posting pertama di LinkedIn',detail:'Share: "3 hal yang saya pelajari setelah mengevaluasi X output AI sebagai designer yang masuk ke dunia AI." Posting dalam Inggris. Tag: #AITraining #MachineLearning #RemoteWork.'}],
+          [{type:'port',time:'Pagi',task:'Reach out ke 3 AI startup di LinkedIn',detail:'Bukan langsung ngelamar. Kirim connection request + note: "I\'m an AI evaluator with design background, I\'d love to connect and learn about your work on [specific project]." Genuine interest, bukan spam.',res:''},{type:'en',time:'Siang',task:'Immersion hari Sabtu: dokumenter AI dalam Inggris',detail:'Tonton: "Coded Bias" (Netflix), "iHuman", atau video panjang seperti "The AI Dilemma" dari Center for Humane Technology di YouTube. Bagus untuk kosakata dan perspektif.',res:''}],
+          [{type:'rest',time:'Bebas',task:'Mid-Fase 2 review',detail:'Checklist milestone: (1) Rate sudah $8-10/jam? (2) Ada klien Upwork dengan review positif? (3) Portofolio website jalan? (4) Inggris sudah B1? Kalau lebih dari separuh tercapai, lo on track yang baik.'}]
+        ]
+      },
+      {
+        period:[14,19],
+        days:[
+          [{type:'ai',time:'06.00–06.45',task:'Optimize workflow: bikin template evaluasi',detail:'Untuk task yang sering berulang, buat template di Notion. Contoh: "Visual AI Evaluation Checklist" — list hal yang selalu lo cek. Ini bikin lo lebih cepat tanpa kurangi kualitas.',res:''},{type:'en',time:'06.45–07.15',task:'Advanced vocabulary: negosiasi rate',detail:'Kalimat yang harus lo kuasai: "Based on my track record of X, I\'d like to propose a rate of Y." / "My specialization in visual AI evaluation justifies a premium rate." Latih sampai natural.',res:''}],
+          [{type:'en',time:'06.00–06.30',task:'Mock interview 30 menit, record video',detail:'Topik: "Explain your evaluation methodology to a potential client." Record video, tonton ulang, catat: apakah lo terlihat confident? Apakah kalimat lo clear? Apakah grammar ok?',res:''},{type:'ai',time:'06.30–07.15',task:'Riset job posting AI Trainer di company besar',detail:'Buka: Anthropic careers, Scale AI jobs, Cohere careers, Hugging Face jobs. Baca 5 posting secara detail. Identifikasi: skill apa yang mereka cari? Mana yang sudah lo punya? Mana yang belum?',res:'anthropic.com/careers, scale.com/careers'}],
+          [{type:'ai',time:'06.00–06.45',task:'Coba task multimodal (teks + gambar)',detail:'Kalau platform punya task yang combine evaluasi teks DAN gambar sekaligus, prioritaskan. Ini advanced, bayarannya lebih tinggi, dan background desain lo sangat membantu di sini.',res:''},{type:'en',time:'06.45–07.15',task:'Tulis cover letter untuk posisi AI Trainer full-time',detail:'Ini buat persiapan Fase 3. Tulis dalam Inggris, 300 kata. Highlight: (1) Design background yang relevan, (2) Track record evaluasi, (3) Spesialisasi visual AI, (4) Kenapa lo tertarik ke company spesifik. Simpan sebagai template.',res:''}],
+          [{type:'ai',time:'06.00–06.45',task:'Peer review di komunitas AI evaluator',detail:'Gabung Reddit r/AITrainer, Discord server AI communities. Lihat bagaimana orang lain evaluate. Bandingkan approach mereka dengan approach lo. Petik insight, share perspective lo juga.',res:'reddit.com/r/AITrainer'},{type:'en',time:'06.45–07.15',task:'EF SET test online — ukur level Inggris lo',detail:'Test gratis, 50 menit, hasil langsung. Target di akhir Fase 2: B1-B2. Simpan hasilnya sebagai dokumentasi progress.',res:'efset.org — EF Standard English Test (gratis)'}],
+          [{type:'port',time:'06.00–07.00',task:'Update portofolio dengan angka konkret',detail:'Tambahkan: "Evaluated 200+ AI outputs across visual, text, and multimodal categories." / "Maintained 90%+ accuracy rate on [platform name]." Angka konkret jauh lebih convincing dari deskripsi umum.',res:''},{type:'en',time:'07.00–07.30',task:'LinkedIn post: lesson learned sebagai AI evaluator',detail:'Share 1 insight yang paling berguna yang lo temuin selama jadi AI evaluator. Format: hook yang kuat di kalimat pertama, 3-5 poin, dan call to action atau pertanyaan di akhir.',res:''}],
+          [{type:'port',time:'Pagi',task:'Apply ke 2 posisi AI Trainer',detail:'Target: 1 posisi full-time di luar negeri, 1 kontrak jangka panjang di Toptal atau Upwork. Gunakan cover letter yang sudah lo tulis. Customize 20% untuk setiap posisi.',res:'anthropic.com/careers & toptal.com'},{type:'en',time:'Siang',task:'Total immersion hari Sabtu',detail:'Seharian ini: baca, tonton, dan komunikasi HANYA dalam bahasa Inggris. Kalau mau chat WA, coba dalam Inggris. Kalau tonton YouTube, pilih channel Inggris. Challenge satu hari ini.'}],
+          [{type:'rest',time:'Bebas',task:'Evaluasi akhir Fase 2',detail:'Big checklist: (1) Earning Rp 5 jt+/bulan dari AI evaluator? (2) Ada klien Upwork dengan review positif? (3) Rate sudah $10+/jam? (4) Inggris sudah B2? (5) Portofolio dengan case study sudah jalan? (6) Sudah apply ke company besar? Kalau 4+ tercapai, lo sangat siap Fase 3.'}]
+        ]
+      }
+    ]
+  },
+  {
+    id:2, label:'Fase 3', sublabel:'Bulan 9–13 · Positioning',
+    info:'Bangun reputasi, apply ke perusahaan AI global, earning konsisten $10–15/jam.',
+    totals:[{n:'1–1.5 jam/hari',l:'waktu belajar'},{n:'Rp 12–22 jt',l:'estimasi/bulan'},{n:'$10–15/hr',l:'target rate'}],
+    weeks:20,
+    tips:[
+      'Bulan 9–10: Quality over quantity. 2 klien premium > 5 klien kecil.',
+      'Bulan 11–12: Post LinkedIn minimal 2x/minggu — ini yang build reputasi global.',
+      'Bulan 13: Target: punya 1 kontrak jangka panjang atau tawaran full-time.'
+    ],
+    milestones:'Rate $10–15/jam · Nyaman video call dalam Inggris · Portofolio expert level · Ada tawaran dari AI company',
+    schedule:[
+      {
+        period:[0,6],
+        days:[
+          [{type:'ai',time:'06.00–06.30',task:'Handle ongoing projects — kualitas dan deadline',detail:'Di fase ini lo sudah bukan pemula. Kualitas deliverable lo harus konsisten excellent. Klien premium bayar lebih tapi expect lebih. Jadikan setiap deliverable sebagai contoh terbaik metodologi lo.',res:''},{type:'en',time:'06.30–07.00',task:'Baca 1 artikel AI research, bisa jelaskan ke orang lain',detail:'Test sederhana: setelah baca, coba jelaskan inti artikel dalam bahasa Inggris ke teman atau ke voice memo. Kalau lo bisa, lo sudah benar-benar paham. Ini level comprehension yang dibutuhkan untuk klien global.',res:''}],
+          [{type:'en',time:'06.00–06.30',task:'Speaking: diskusi teknis AI dengan language partner',detail:'Sekarang topiknya harus lebih advanced: "What are the limitations of current AI evaluation methods?" Ini level diskusi yang lo butuhkan untuk interview dengan AI company.',res:''},{type:'port',time:'06.30–07.00',task:'Tulis artikel medium-form dalam Inggris',detail:'"What makes a great AI output evaluator?" — Ini artikel yang akan menarik perhatian hiring manager di AI company. Target: 600-800 kata. Publish di LinkedIn atau Medium.',res:'medium.com atau LinkedIn Articles'}],
+          [{type:'ai',time:'06.00–06.30',task:'Pelajari AI safety lebih mendalam',detail:'Constitutional AI, red teaming, adversarial examples, prompt injection — ini adalah topik yang dibahas di company seperti Anthropic dan OpenAI. Mengerti topik ini = lo berbicara bahasa mereka.',res:'anthropic.com/research/constitutional-ai'},{type:'en',time:'06.30–07.00',task:'"Explain RLHF seperti ke teman non-tech"',detail:'Latihan explain technical concept dalam bahasa Inggris yang simple dan clear. Ini skill yang sangat dihargai — kemampuan bridging technical dan non-technical audience.',res:''}],
+          [{type:'port',time:'06.00–06.30',task:'LinkedIn: post insight minggu ini',detail:'Sekarang target 2 post per minggu. Format yang work: (1) Hook yang kuat, (2) 3-5 poin konkret dengan contoh, (3) Pertanyaan untuk engagement. Pakai hashtag relevant.',res:''},{type:'ai',time:'06.30–07.00',task:'Riset 10 AI company yang lo targetkan',detail:'Buat list: nama company, fokus produk mereka, apakah mereka hiring, budaya mereka (cek Glassdoor). Ini buat customize approach lo untuk setiap company.',res:'Glassdoor, LinkedIn, company career pages'}],
+          [{type:'ai',time:'06.00–06.30',task:'Ngerjain task sambil maintain rating sempurna',detail:'Jangan drop kualitas karena lo lagi sibuk apply kerja. Reputasi di platform ini adalah proof of work yang paling kuat untuk klien baru.',res:''},{type:'en',time:'06.30–07.00',task:'Mock interview 30 menit — record video penuh',detail:'Sekarang bukan cuma audio, tapi video. Perhatikan: (1) Eye contact, (2) Posture, (3) Confidence, (4) Clarity of speech. Tonton ulang dengan kritis.',res:''}],
+          [{type:'port',time:'Pagi',task:'Finalisasi portofolio website',detail:'Sekarang harus professional grade: (1) Domain sendiri jika bisa, (2) Design yang clean (pakai background desain lo!), (3) Semua case studies dengan hasil kuantitatif, (4) Testimonial kalau ada, (5) Contact form yang berfungsi.',res:'carrd.co untuk yang simpel, webflow.io untuk yang lebih advanced'},{type:'en',time:'Siang',task:'TED Talk dalam Inggris tanpa subtitle',detail:'"The incredible inventions of intuitive AI" atau TED talk AI lainnya. Tonton 2x: pertama dengan subtitle, kedua tanpa. Catat kata dan frasa baru.',res:'ted.com/talks'}],
+          [{type:'rest',time:'Bebas',task:'Self-assessment: sudah ada respons dari company?',detail:'Evaluasi: dari semua lamaran yang lo kirim, berapa yang dapat respons? Kalau di bawah 20%, masalahnya mungkin di cover letter atau portofolio. Kalau di atas 20%, lo on track. Adjust strategi sesuai data.'}]
+        ]
+      },
+      {
+        period:[7,13],
+        days:[
+          [{type:'ai',time:'06.00–06.30',task:'Handle projects — prioritas klien yang paling bayar',detail:'Di sini lo sudah harus bisa selektif. Kalau ada klien lama yang bayar rendah, pertimbangkan untuk tidak renew kontrak. Waktu lo lebih valuable sekarang.',res:''},{type:'en',time:'06.30–07.00',task:'Negosiasi practice: minta rate naik dari klien lama',detail:'Script: "Based on the quality of work I\'ve consistently delivered over the past X months, I\'d like to discuss increasing my rate to $Y. This reflects my growing expertise in [specialization]." Latih sampai confident.',res:''}],
+          [{type:'en',time:'06.00–06.30',task:'Advanced speaking: diskusi AI news terkini',detail:'Ikut forum diskusi AI online atau virtual meetup. Berbicara tentang topik AI terkini dalam Inggris dengan orang lain. Ini networking sekaligus latihan speaking.',res:'Meetup.com — cari "AI" di kota virtual'},{type:'port',time:'06.30–07.00',task:'Artikel #2: "Why designers make better AI evaluators"',detail:'Ini artikel yang akan sangat viral di kalangan AI company. Argumenkan mengapa background desain memberikan keunggulan unik dalam AI evaluation. Pakai data dan contoh spesifik dari pengalaman lo.',res:''}],
+          [{type:'ai',time:'06.00–06.30',task:'Coba kontribusi ke open-source AI evaluation',detail:'HELM benchmark (Stanford), MMLU, atau proyek evaluasi AI open-source lainnya. Kontribusi kecil sekalipun sangat kuat di CV — ini menunjukkan lo berkontribusi ke komunitas AI global.',res:'crfm.stanford.edu/helm'},{type:'en',time:'06.30–07.00',task:'Latihan: baca dan pahami Terms & Conditions platform',detail:'Baca T&C Upwork atau Outlier. Ini melatih kemampuan membaca teks legal/formal dalam Inggris — skill penting untuk kontrak internasional.',res:''}],
+          [{type:'ai',time:'06.00–06.30',task:'Interview prep: riset mendalam company target',detail:'Untuk setiap company yang lo targetkan: (1) Baca semua blog post mereka, (2) Pahami produk mereka, (3) Pahami nilai-nilai mereka, (4) Siapkan jawaban "why this company specifically".',res:''},{type:'en',time:'06.30–07.00',task:'STAR method dalam Inggris: siapkan 5 cerita',detail:'STAR = Situation, Task, Action, Result. Siapkan 5 cerita dari pengalaman lo sebagai AI evaluator menggunakan format ini. Contoh: "Tell me about a time you identified a significant bias in AI output."',res:''}],
+          [{type:'port',time:'06.00–07.00',task:'Apply ke 3 posisi dalam 1 minggu',detail:'Target: (1) 1 full-time di Anthropic atau Scale AI, (2) 1 kontrak premium di Toptal, (3) 1 freelance project baru di Upwork. Setiap proposal harus di-customize. Jangan kirim template yang sama.',res:'anthropic.com/careers, toptal.com, upwork.com'}],
+          [{type:'en',time:'Pagi',task:'Total immersion Sabtu',detail:'Seharian dalam Inggris: tonton AI conference talk, baca artikel, chat dalam Inggris. Goal: rasakan seberapa nyaman lo sekarang versus bulan pertama.',res:'NeurIPS talks di YouTube, ICLR presentations'},{type:'rest',time:'Siang',task:'Recharge: olahraga, jalan, non-screen time',detail:''}],
+          [{type:'rest',time:'Bebas',task:'Phase 3 mid-check',detail:'Besar checklist: (1) Punya kontrak premium $12+/jam? (2) Ada tawaran atau interview dari AI company? (3) LinkedIn follower dan engagement naik? (4) Inggris nyaman untuk video call? Kalau 3+ tercapai, lo hampir di titik breakthrough.'}]
+        ]
+      },
+      {
+        period:[14,19],
+        days:[
+          [{type:'ai',time:'06.00–06.30',task:'Expert deliverables — pertahankan standar tinggi',detail:'Sekarang reputasi lo adalah aset terbesar. Satu deliverable yang buruk bisa rusak track record yang lo bangun selama berbulan-bulan.',res:''},{type:'en',time:'06.30–07.00',task:'"Personal brand statement" 2 kalimat dalam Inggris',detail:'"I\'m an AI output evaluator specializing in visual and creative AI content, with a design background that enables me to identify quality issues that technical evaluators often miss." Poles sampai sempurna.',res:''}],
+          [{type:'en',time:'06.00–06.30',task:'Final push speaking: 1 jam video call tanpa kehabisan kata',detail:'Ini milestone speaking lo: bisa handle 1 jam video call dalam Inggris dengan klien internasional, natural, dan professional. Record satu sesi penuh untuk evaluasi.',res:''},{type:'port',time:'06.30–07.00',task:'Update semua profil dengan angka terbaru',detail:'"Evaluated 500+ AI outputs" / "Maintained 92% accuracy rate" / "Generated X reviews on Upwork" — angka spesifik jauh lebih kuat dari deskripsi umum.',res:''}],
+          [{type:'ai',time:'06.00–06.30',task:'Super-niche: pilih domain spesialisasi ke-2',detail:'Medical AI evaluation, Legal AI evaluation, atau Creative AI evaluation (yang sudah lo jalanin). Punya 1 super-niche + 1 general area = rate lebih tinggi dan lebih differentiated.',res:''},{type:'en',time:'06.30–07.00',task:'EF SET test ke-2 — ukur progress',detail:'Bandingkan dengan hasil pertama. Target sekarang: B2 solid. Kalau sudah B2, artinya lo siap untuk hampir semua situasi profesional dalam Inggris.',res:'efset.org'}],
+          [{type:'ai',time:'06.00–06.30',task:'Networking: hadir AI webinar online',detail:'Daftar ke webinar gratis tentang AI. Aktif di Q&A section dalam Inggris. Follow speaker di LinkedIn, kirim note setelah event. Ini organic networking yang paling efektif.',res:'eventbrite.com, lu.ma — cari AI webinar'},{type:'en',time:'06.30–07.00',task:'Networking dalam Inggris: komen artikel AI di LinkedIn',detail:'Cari artikel dari AI researcher atau leader yang lo respect. Tulis komentar yang thoughtful dan specific — bukan "Great post!" tapi komentar yang menambahkan insight atau pertanyaan bagus.',res:''}],
+          [{type:'port',time:'06.00–07.00',task:'Kirim aplikasi ke Anthropic atau Scale AI',detail:'Ini momen yang lo persiapkan selama berbulan-bulan. Cover letter dalam Inggris yang highlight: (1) Design background yang unik, (2) Track record evaluasi dengan angka, (3) Spesialisasi visual AI, (4) Kontribusi open-source kalau ada, (5) Mengapa company ini secara spesifik.',res:'anthropic.com/careers'}],
+          [{type:'en',time:'Pagi',task:'Celebrate progress: hitung total yang lo capai',detail:'Dari nol 9 bulan lalu sampai sekarang. Hitung: total income dari AI evaluation, rate naik berapa persen, Inggris naik dari level mana ke mana, portfolio seberapa kuat. Ini motivasi untuk 5 bulan terakhir.',res:''},{type:'rest',time:'Siang',task:'Santai total',detail:''}],
+          [{type:'rest',time:'Bebas',task:'Phase 3 final review',detail:'Checklist akhir: (1) Ada tawaran atau interview dari company premium? (2) Earning Rp 15 jt+/bulan? (3) Inggris B2 dan nyaman video call? (4) Portofolio expert-grade? (5) Punya setidaknya 1 kontrak jangka panjang? Kalau 4+ ya, lo siap jadi expert di Fase 4.'}]
+        ]
+      }
+    ]
+  },
+  {
+    id:3, label:'Fase 4', sublabel:'Bulan 14–18 · Expert & Scale',
+    info:'Full remote, rate $20–35/jam, multiple income stream. Lo sudah jadi expert.',
+    totals:[{n:'45–60 mnt',l:'learning/hari'},{n:'Rp 25–50 jt',l:'estimasi/bulan'},{n:'$20–35/hr',l:'target rate'}],
+    weeks:20,
+    tips:[
+      'Kurangi "belajar", perbanyak "producing": artikel, webinar, thought leadership.',
+      'Selektif terima klien — rate lo sudah bisa nolak klien yang tidak sesuai.',
+      'Target akhir: lo bisa jadi referensi untuk orang lain yang mau jadi AI Trainer.'
+    ],
+    milestones:'Full remote $20–35/jam · Multiple income streams · Thought leader di komunitas AI Trainer · C1 English',
+    schedule:[
+      {
+        period:[0,6],
+        days:[
+          [{type:'ai',time:'07.00–08.00',task:'Deep work: kerjain kontrak premium',detail:'Di Fase 4, lo sudah harusnya punya 2-3 kontrak premium yang mengisi jadwal lo. Fokus pada deliverable berkualitas sangat tinggi. Rate lo sekarang mencerminkan standar expert.',res:''},{type:'en',time:'08.00–08.30',task:'Thought leadership: baca AI paper terbaru',detail:'Tetap update di frontier AI. Baca abstrak dan conclusion dari papers terbaru di arXiv. Lo tidak perlu pahami semua matematika — pahami kontribusi dan implikasinya.',res:'arxiv.org/list/cs.AI/recent'}],
+          [{type:'port',time:'07.00–07.45',task:'Tulis artikel panjang 1x setiap 2 minggu',detail:'Publish di Medium, Substack, atau LinkedIn. Topik: insight dari pengalaman expert lo. Artikel ini adalah marketing terbaik lo — attract klien premium yang datang sendiri ke lo.',res:'medium.com atau substack.com'},{type:'en',time:'07.45–08.15',task:'Networking call 1x seminggu dalam Inggris',detail:'Schedule call 30 menit dengan 1 professional AI per minggu. Bukan untuk minta pekerjaan — tapi untuk sharing insight, belajar dari mereka, dan build genuine relationship.',res:''}],
+          [{type:'ai',time:'07.00–08.00',task:'Kerjain deliverables + dokumentasikan "methodology" lo',detail:'Mulai tulis metodologi evaluasi lo secara formal. Ini akan jadi: (1) bagian dari portofolio, (2) bahan untuk kursus yang bisa lo jual, (3) dasar untuk white paper.',res:''},{type:'en',time:'08.00–08.30',task:'Advanced public speaking: persiapkan webinar talk',detail:'"AI Output Evaluation: Best Practices from the Field." Persiapkan 10-menit presentation dalam Inggris. Slides, script, practice. Lo akan host atau present di webinar bulan depan.',res:''}],
+          [{type:'ai',time:'07.00–07.45',task:'Ekspansi: apply ke Toptal atau Scale AI Expert',detail:'Toptal adalah platform tier 1 — hanya 3% applicant diterima, tapi rate-nya $50-150/jam untuk expert. Scale AI Expert adalah program khusus untuk top evaluator. Ini level berikutnya.',res:'toptal.com, scale.com/experts'},{type:'port',time:'07.45–08.15',task:'Update portofolio dengan case study terbaru dan testimonial',detail:'Minta testimonial dari klien terbaik lo. Format yang powerful: nama, posisi, company, dan quote spesifik tentang hasil kerja lo. Testimonial real jauh lebih kuat dari self-description.',res:''}],
+          [{type:'ai',time:'07.00–08.00',task:'Mulai mentor junior AI Trainer',detail:'Ini builds reputasi, bisa jadi income tambahan, dan memaksa lo untuk articulate knowledge lo. Tawarkan 1-on-1 consultation di Calendly ($30-50/jam). Atau buat thread di Twitter/X tentang tips jadi AI Trainer.',res:'calendly.com untuk booking'},{type:'en',time:'08.00–08.30',task:'Host atau join webinar dalam Inggris',detail:'Ini definisi C1 English — bisa present dan Q&A dalam Inggris di depan audience asing. Mulai dari yang kecil: webinar komunitas online, 20-30 peserta.',res:''}],
+          [{type:'port',time:'Pagi',task:'Strategic review bulanan: rate, pipeline, income streams',detail:'Breakdown income lo sekarang: (1) Platform freelance berapa? (2) Kontrak langsung berapa? (3) Mentoring berapa? (4) Passive (kursus) berapa? Optimize alokasinya.',res:''},{type:'en',time:'Siang',task:'Baca buku bisnis atau AI dalam Inggris',detail:'"Human Compatible" Stuart Russell, "The Alignment Problem" Brian Christian, atau "Power and Prediction" Agrawal et al. Ini level reading C1.',res:''}],
+          [{type:'rest',time:'Bebas',task:'Fase 4 awal: sudah terasa seperti expert?',detail:'Cek: apakah orang mulai datang ke lo untuk minta advice tentang AI evaluation? Apakah lo mulai selektif dalam menerima project? Apakah rate lo sudah di $20+/jam? Kalau ya, lo sudah di jalur expert yang benar.',res:''}]
+        ]
+      },
+      {
+        period:[7,13],
+        days:[
+          [{type:'ai',time:'07.00–08.00',task:'Senior-level work: lead project, review pekerjaan junior',detail:'Sekarang lo tidak hanya mengerjakan task — lo memimpin. Kalau ada junior evaluator di project yang sama, lo yang set standar kualitas dan berikan feedback mereka.',res:''},{type:'en',time:'08.00–08.30',task:'Thought leadership: komentar tajam di artikel AI terkemuka',detail:'Tulis komentar di artikel AI dari researcher ternama. Bukan "Great post!" tapi insight yang substantif yang menambahkan perspektif. Ini yang membangun reputasi lo sebagai thought leader.',res:''}],
+          [{type:'port',time:'07.00–07.45',task:'Pitch diri sebagai "Freelance AI Quality Consultant"',detail:'Naik level dari "AI Trainer" ke "AI Quality Consultant." Bedanya: konsultan mengidentifikasi masalah dan merekomendasikan solusi, bukan hanya mengevaluasi. Rate: $30-50/jam. Pitch ke AI startup.',res:''},{type:'en',time:'07.45–08.15',task:'Negosiasi untuk rate tertinggi lo',detail:'"Based on the results I\'ve delivered — specifically [X outcome] — I believe a rate of $Y better reflects the value I provide." Latih dan execute.',res:''}],
+          [{type:'ai',time:'07.00–08.00',task:'Stay current: pelajari AI terbaru (multimodal, agentic)',detail:'Agentic AI adalah tren besar berikutnya — AI yang bisa melakukan tindakan secara otonom. Evaluasi AI jenis ini membutuhkan skill berbeda. Lo yang bisa evaluate ini akan sangat dicari dalam 1-2 tahun.',res:'Baca: "Agentic AI" di blog Anthropic dan OpenAI'},{type:'en',time:'08.00–08.30',task:'Tulis white paper: "AI Evaluation Best Practices"',detail:'5-8 halaman, formal, dalam Inggris. Ini bisa: (1) lead magnet di website lo, (2) sample writing untuk klien enterprise, (3) dasar untuk paid workshop. Ini yang definisi thought leadership.',res:''}],
+          [{type:'ai',time:'07.00–08.00',task:'Explore: buat kursus mini AI evaluation',detail:'Platform: Gumroad (termudah) atau Teachable. 5 modul, 15-20 menit per modul. Judul: "AI Output Evaluation Fundamentals: From Designer to AI Quality Expert." Jual $97-197. Ini passive income.',res:'gumroad.com untuk mulai'},{type:'en',time:'08.00–08.30',task:'Course outline dalam Inggris',detail:'Tulis outline 5 modul kursus lo dalam Inggris. Pastikan clear dan professional. Ini sekaligus latihan Inggris dan produktivitas.',res:''}],
+          [{type:'port',time:'07.00–08.30',task:'Big move: apply atau pitch ke Anthropic/Cohere/Mistral',detail:'Ini puncak dari semua yang lo bangun. Full-time atau long-term contractor. Pakai semua: portofolio expert, artikel yang lo publish, track record dengan angka, spesialisasi visual AI, white paper. Lo sudah siap.',res:'anthropic.com/careers, cohere.com/careers, mistral.ai/careers'}],
+          [{type:'rest',time:'Pagi',task:'Recharge weekend — lo sudah ngejalanin ini hampir 1.5 tahun',detail:''},{type:'en',time:'Siang',task:'Hadir AI conference online: NeurIPS, ICLR, ACL',detail:'Banyak yang gratis secara virtual. Tonton talk, ikut Q&A, follow researchers yang menarik. Ini networking dengan orang-orang yang paling di garis depan AI global.',res:'neurips.cc, iclr.cc'}],
+          [{type:'rest',time:'Bebas',task:'Phase 4 mid-review',detail:'Checklist: (1) Ada kontrak premium $25+/jam? (2) LinkedIn engagement naik signifikan? (3) Kursus sudah launch? (4) Pipeline klien sehat? (5) Income streams ada 3+? Kalau 4+ ya, lo sudah jelas di level expert.'}]
+        ]
+      },
+      {
+        period:[14,19],
+        days:[
+          [{type:'ai',time:'07.00–08.00',task:'Expert-only mode: tolak project di bawah standar',detail:'Lo sudah earned the right to be selective. Tolak proyek yang rate-nya tidak sesuai, klien yang tidak respectful, atau project yang tidak align dengan spesialisasi lo. Ini bukan sombong — ini professional.',res:''},{type:'en',time:'08.00–08.30',task:'Maintain: tetap baca dan komunikasi dalam Inggris',detail:'Di level C1, lo tidak belajar lagi — lo maintaining. Pastikan setiap hari ada exposure ke Inggris: baca artikel, komunikasi dengan klien, atau tonton konten profesional.',res:''}],
+          [{type:'port',time:'07.00–08.00',task:'Tulis artikel "From Designer to AI Trainer Expert in 18 Months"',detail:'Ini story lo. Ceritakan dengan jujur: titik awal, struggle, breakthrough, hasil konkret. Artikel ini akan: attract klien, inspire orang lain, dan membuktikan kredibilitas lo. Kemungkinan besar viral di komunitas AI.',res:'LinkedIn Articles atau Medium'},{type:'en',time:'08.00–08.30',task:'Pitch ke podcast AI sebagai tamu',detail:'Kirim email ke 3 podcast AI. Pitch: "I\'m an AI evaluator with a design background who transitioned from zero to expert in 18 months. I have unique insights about visual AI evaluation." Ini exposure yang besar.',res:''}],
+          [{type:'ai',time:'07.00–08.00',task:'Kerjain deliverables — maintain standar elite',detail:'Lo sekarang di puncak. Setiap deliverable adalah referensi untuk klien berikutnya. Tidak ada yang namanya "cukup bagus" — hanya "terbaik yang bisa lo berikan".',res:''},{type:'en',time:'08.00–08.30',task:'Rekam video perkenalan diri profesional dalam Inggris',detail:'2-3 menit. Natural, confident, specific. Upload ke LinkedIn profile. Ini sangat jarang dilakukan orang — dan sangat membedakan lo.',res:''}],
+          [{type:'ai',time:'07.00–08.00',task:'Mentoring: bantu 1–2 orang yang mau masuk ke AI Training',detail:'Lo sudah melalui perjalanan ini. Bantu orang lain mempersingkat jalur mereka. Ini bukan charity — ini membangun legacy dan network yang akan terus memberi lo value jangka panjang.',res:''},{type:'port',time:'08.00–08.30',task:'Finalisasi semua income streams',detail:'Breakdown target akhir: (1) Platform/kontrak langsung: $X/bulan, (2) Mentoring: $Y/bulan, (3) Kursus passive: $Z/bulan. Total harus setara Rp 25–50 jt/bulan.',res:''}],
+          [{type:'rest',time:'Hari ini',task:'18 BULAN SELESAI — Lo sudah berhasil.',detail:'Lo mulai dari nol. Tidak punya background AI, Inggris masih belajar, tidak ada track record. Sekarang lo adalah expert AI Trainer yang bekerja remote, earning dollar, dengan portofolio yang kuat dan reputasi yang dibangun dari hasil nyata. Selamat. 🎉',res:''}],
+          [{type:'rest',time:'',task:'',detail:''},{type:'rest',time:'',task:'',detail:''}],
+          [{type:'rest',time:'',task:'',detail:''},{type:'rest',time:'',task:'',detail:''}]
+        ]
+      }
+    ]
+  }
+];
+
+let curPhase = 0;
+let curPeriod = 0;
+let curWeek = 0;
+
+function getSchedule() {
+  const ph = phases[curPhase];
+  const periods = ph.schedule;
+  const p = periods[Math.min(curPeriod, periods.length-1)];
+  const localWeek = curWeek - (p.period[0]);
+  const dayIdx = Math.max(0, Math.min(localWeek, p.days.length-1));
+  return p.days[dayIdx];
+}
+
+function getCurrentPeriod() {
+  const periods = phases[curPhase].schedule;
+  for (let i = periods.length-1; i >= 0; i--) {
+    if (curWeek >= periods[i].period[0]) return i;
+  }
+  return 0;
+}
+
+function renderPhaseNav() {
+  const nav = document.getElementById('phase-nav');
+  nav.innerHTML = phases.map((p,i) =>
+    `<button class="ph-btn${i===curPhase?' active':''}" onclick="setPhase(${i})">${p.label}<br><small style="font-weight:400;font-size:10px;opacity:0.8">${p.sublabel.split('·')[0].trim()}</small></button>`
+  ).join('');
+}
+
+function renderPhaseBar() {
+  const p = phases[curPhase];
+  const bar = document.getElementById('phase-bar');
+  bar.innerHTML = `
+    <div>
+      <div class="phase-bar-title">${p.sublabel}</div>
+      <div class="phase-bar-meta">${p.info}</div>
+    </div>
+    <div class="phase-bar-stat">
+      ${p.totals.map(t=>`<div class="pbs"><div class="pbs-n">${t.n}</div><div class="pbs-l">${t.l}</div></div>`).join('')}
+    </div>`;
+}
+
+function renderTip() {
+  const p = phases[curPhase];
+  const ti = Math.min(Math.floor(curWeek / (p.weeks / p.tips.length)), p.tips.length-1);
+  document.getElementById('tip-bar').textContent = p.tips[ti];
+}
+
+function renderMilestone() {
+  document.getElementById('milestone').innerHTML = `<strong>Target milestone:</strong> ${phases[curPhase].milestones}`;
+}
+
+function renderWeekNav() {
+  const p = phases[curPhase];
+  const wrap = document.getElementById('week-nav');
+  const btns = Array.from({length: p.weeks}, (_,i) =>
+    `<button class="wk-btn${i===curWeek?' active':''}" onclick="setWeek(${i})">M${i+1}</button>`
+  ).join('');
+  wrap.innerHTML = `<span class="week-label">Minggu</span>${btns}`;
+}
+
+function renderGrid() {
+  const sched = getSchedule();
+  const grid = document.getElementById('day-grid');
+  grid.innerHTML = DAYS.map((d,i) => {
+    const isWE = i >= 5;
+    const tasks = sched[i] || [];
+    const taskHTML = tasks.map(t => {
+      if (!t.task) return '';
+      const cls = {ai:'t-ai',en:'t-en',port:'t-port',rest:'t-rest'}[t.type]||'t-rest';
+      const clickable = t.detail ? `style="cursor:pointer" onclick="openModal(${JSON.stringify({...t, day:d}).replace(/"/g,'&quot;')})"` : '';
+      return `<div class="task ${cls}" ${clickable}>
+        ${t.time?`<div class="task-time">${t.time}</div>`:''}
+        <div class="task-text">${t.task}</div>
+        ${t.detail?'<div style="font-size:9px;opacity:0.6;margin-top:3px">tap untuk detail →</div>':''}
+      </div>`;
+    }).join('');
+    return `<div class="day-col${isWE?' weekend':''}">
+      <div class="day-name">${d}</div>
+      ${taskHTML || '<div style="font-size:11px;color:var(--hint);padding:8px 0">—</div>'}
+    </div>`;
+  }).join('');
+}
+
+function render() {
+  renderPhaseNav();
+  renderPhaseBar();
+  renderTip();
+  renderMilestone();
+  renderWeekNav();
+  renderGrid();
+}
+
+function setPhase(i) {
+  curPhase = i;
+  curWeek = 0;
+  curPeriod = 0;
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function setWeek(i) {
+  curWeek = i;
+  render();
+}
+
+function openModal(data) {
+  if (typeof data === 'string') data = JSON.parse(data.replace(/&quot;/g,'"'));
+  const colors = {ai:'#8b7cf8',en:'#34d9a0',port:'#f5a623',rest:'#44445a'};
+  const labels = {ai:'AI Trainer Track',en:'English Track',port:'Portfolio/Apply',rest:'Review/Rest'};
+  const mc = document.getElementById('modal-content');
+  mc.innerHTML = `
+    <div class="modal-badge" style="background:${colors[data.type]}22;color:${colors[data.type]}">${labels[data.type]||''}</div>
+    <h3>${data.task}</h3>
+    ${data.time?`<div class="modal-time">⏰ ${data.time}</div>`:''}
+    <div class="modal-body">${(data.detail||'').replace(/\n/g,'<br>')}</div>
+    ${data.res?`<div class="modal-res"><div class="modal-res-label">Resource & Tools</div>${data.res}</div>`:''}
+  `;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) {
+    document.getElementById('modal').classList.remove('open');
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('modal').classList.remove('open');
+  if (e.key === 'ArrowRight' && curWeek < phases[curPhase].weeks-1) setWeek(curWeek+1);
+  if (e.key === 'ArrowLeft' && curWeek > 0) setWeek(curWeek-1);
+});
+
+render();
+</script>
+</body>
+</html>
